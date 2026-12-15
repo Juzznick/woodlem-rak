@@ -37,7 +37,7 @@ export default function Home() {
     <main>
       <HeroSlider />
 
-      <Marquee items={[`Admissions ${site.academicYear}`, 'KG 1 – Grade 10', `${site.curriculum} Curriculum`, `${site.group.venture} Woodlem Venture`, 'AI & Robotics', 'STEM & Innovation', `${site.location}, UAE`, site.tagline]} />
+      <Marquee items={[`Admissions ${site.academicYear}`, 'KG 1 – Grade 8', `${site.curriculum} Curriculum`, `${site.group.venture} Woodlem Venture`, 'AI & Robotics', 'STEM & Innovation', `${site.location}, UAE`, site.tagline]} />
 
       {/* About */}
       <section id="welcome" className="scroll-mt-20 bg-white py-24 md:py-32">

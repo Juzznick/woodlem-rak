@@ -22,12 +22,6 @@ export const site = {
   address: 'Ras Al-Khaimah, United Arab Emirates', // TODO: exact campus address
   mapQuery: 'Ras Al Khaimah, UAE', // TODO: exact campus location for the map
 
-  /**
-   * TODO: set this to the admissions leads system endpoint so website
-   * enquiries flow straight in. While empty, the form falls back to opening
-   * a pre-filled email to the admissions inbox (no enquiry is silently lost).
-   */
-  enquiryEndpoint: '',
 
   // TODO: swap for the school's own accounts once they exist (currently Woodlem Education's).
   socials: {

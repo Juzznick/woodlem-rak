@@ -1,8 +1,8 @@
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
-import { ageRequirements, aed, documents, feePdf, feeYear, otherFees, tuition } from '../lib/fees';
+import { ageRequirements, aed, documents, feeYear, otherFees, tuition } from '../lib/fees';
 import { site } from '../lib/site';
-import { ArrowRight, Check, Doc } from './Icons';
+import { Check, Doc } from './Icons';
 
 export default function FeesSection() {
   return (
@@ -11,13 +11,8 @@ export default function FeesSection() {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading eyebrow={`Academic year ${feeYear.replace('–', ' – ')}`} title="Fee structure">
-              Annual tuition fees for KG 1 to Grade 10, with the option to pay in monthly instalments.
+              Annual tuition fees for KG 1 to Grade 8, with the option to pay in monthly instalments.
             </SectionHeading>
-          </Reveal>
-          <Reveal delay={100}>
-            <a href={feePdf} target="_blank" rel="noopener" className="btn btn-outline">
-              Download fee structure (PDF) <ArrowRight className="h-4 w-4" />
-            </a>
           </Reveal>
         </div>
 

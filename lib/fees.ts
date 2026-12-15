@@ -1,6 +1,5 @@
 /** Confirmed fee structure — Academic Year 2027–2028 (source: Fee Structure WPS Ras Al Khaimah, final). */
 export const feeYear = '2027–2028';
-export const feePdf = '/docs/wps-rak-fee-structure-2027-28.pdf';
 
 export const tuition = [
   { grade: 'KG 1', annual: 8800, monthly: 795 },
@@ -13,8 +12,6 @@ export const tuition = [
   { grade: 'Grade 6', annual: 11550, monthly: 1070 },
   { grade: 'Grade 7', annual: 12100, monthly: 1125 },
   { grade: 'Grade 8', annual: 12650, monthly: 1180 },
-  { grade: 'Grade 9', annual: 13200, monthly: 1235 },
-  { grade: 'Grade 10', annual: 13750, monthly: 1290 },
 ];
 
 export const otherFees = [

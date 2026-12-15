@@ -3,68 +3,61 @@
 import { useState, type FormEvent } from 'react';
 import { site } from '../lib/site';
 import { grades } from '../lib/fees';
+import { submitLead, toLeadGrade } from '../lib/leads';
 import { ArrowRight, Check, Phone } from './Icons';
 
-
-type Status = 'idle' | 'sending' | 'sent' | 'mailto' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const field =
   'w-full rounded-md border border-line bg-white px-4 py-3.5 text-[15px] text-ink placeholder:text-ink/35 outline-none transition focus:border-ink focus:ring-4 focus:ring-gold/25';
 const label = 'mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted';
 
+const Chevron = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
 export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>('idle');
+  const [error, setError] = useState('');
   const [parentName, setParentName] = useState('');
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setParentName(data.parentName ?? '');
-
-    // No endpoint configured yet → hand the enquiry to the parent's email app so it is never lost.
-    if (!site.enquiryEndpoint) {
-      const body = [
-        `Parent / guardian: ${data.parentName}`,
-        `Phone: ${data.phone}`,
-        `Email: ${data.email}`,
-        `Child: ${data.childName}`,
-        `Grade applying for: ${data.grade} (${site.academicYear})`,
-        data.message ? `\nMessage: ${data.message}` : '',
-      ].join('\n');
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-        `Admission enquiry ${site.academicYear} – ${data.childName}`
-      )}&body=${encodeURIComponent(body)}`;
-      setStatus('mailto');
-      return;
-    }
-
     setStatus('sending');
+    setError('');
+
     try {
-      const res = await fetch(site.enquiryEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, school: site.fullName, academicYear: site.academicYear, source: 'website' }),
+      await submitLead({
+        full_name: data.parentName.trim(),
+        phone: data.phone.trim(),
+        email: data.email.trim(),
+        student_name: data.childName.trim(),
+        grade_applying: toLeadGrade(data.grade),
+        last_school_location: data.lastSchoolLocation,
       });
-      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
       setStatus('sent');
-    } catch {
+    } catch (err) {
+      console.error('Enquiry submission failed:', err);
+      setError(err instanceof Error ? err.message : '');
       setStatus('error');
     }
   }
 
-  if (status === 'sent' || status === 'mailto') {
+  if (status === 'sent') {
     return (
-      <div className="rounded-2xl border border-line bg-white p-10 text-center md:p-14">
+      <div className="rounded-2xl border border-line bg-white p-10 text-center md:p-14" role="status">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-leaf-green/15 text-leaf-green">
           <Check className="h-8 w-8" />
         </div>
-        <h3 className="mt-6 text-3xl font-medium tracking-tight">
-          {status === 'sent' ? `Thank you${parentName ? `, ${parentName}` : ''}!` : 'Almost there'}
-        </h3>
+        <h3 className="mt-6 text-3xl font-medium tracking-tight">Thank you{parentName ? `, ${parentName}` : ''}!</h3>
         <p className="mx-auto mt-3 max-w-md text-muted">
-          {status === 'sent'
-            ? 'Your enquiry has reached our admissions team. We will be in touch shortly.'
-            : 'Your email app has opened with your details filled in. Just press send and our admissions team will reply shortly.'}
+          Your enquiry has been sent to {site.fullName}. Our admissions team will contact you soon.
         </p>
         <button onClick={() => setStatus('idle')} className="mt-8 text-sm font-semibold text-gold-dark underline-offset-4 hover:underline">
           Send another enquiry
@@ -91,7 +84,7 @@ export default function EnquiryForm() {
           <label htmlFor="email" className={label}>Email</label>
           <input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={field} />
         </div>
-        <div>
+        <div className="md:col-span-2">
           <label htmlFor="childName" className={label}>Child’s name</label>
           <input id="childName" name="childName" required placeholder="Child’s full name" className={field} />
         </div>
@@ -104,20 +97,25 @@ export default function EnquiryForm() {
                 <option key={g}>{g}</option>
               ))}
             </select>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+            <Chevron />
           </div>
         </div>
-        <div className="md:col-span-2">
-          <label htmlFor="message" className={label}>Anything we should know? <span className="normal-case tracking-normal text-ink/35">(optional)</span></label>
-          <textarea id="message" name="message" rows={3} placeholder="Questions, preferred visit time…" className={`${field} resize-none`} />
+        <div>
+          <label htmlFor="lastSchoolLocation" className={label}>Last school attended</label>
+          <div className="relative">
+            <select id="lastSchoolLocation" name="lastSchoolLocation" required defaultValue="" className={`${field} appearance-none pr-11`}>
+              <option value="" disabled>Select location</option>
+              <option value="Inside UAE">Inside UAE</option>
+              <option value="Outside UAE">Outside UAE</option>
+            </select>
+            <Chevron />
+          </div>
         </div>
       </div>
 
       {status === 'error' && (
-        <p className="mt-5 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
-          Something went wrong sending your enquiry. Please call us on{' '}
+        <p className="mt-5 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+          Sorry, we couldn’t send your enquiry{error ? ` (${error})` : ''}. Please try again or call us on{' '}
           <a href={site.phoneHref} className="font-bold underline">{site.phone}</a>.
         </p>
       )}

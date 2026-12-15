@@ -9,7 +9,7 @@ import { site } from '../lib/site';
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
 
 const title = `${site.fullName} | Admissions Open ${site.academicYear}`;
-const description = `${site.fullName} — ${site.group.name}'s ${site.group.venture} school, opening in ${site.location} for ${site.academicYear}. KG 1 to Grade 10 — view the fee structure and enquire about admissions today.`;
+const description = `${site.fullName} — ${site.group.name}'s ${site.group.venture} school, opening in ${site.location} for ${site.academicYear}. KG 1 to Grade 8 — view the fee structure and enquire about admissions today.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
