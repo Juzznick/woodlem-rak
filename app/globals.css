@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+
+  /* RAK palette — indigo + gold from the launch poster (BSHA uses brown + red) */
+  --color-ink: #16143c;
+  --color-ink-2: #221f55;
+  --color-gold: #e0a63a;
+  --color-gold-light: #f5d58a;
+  --color-gold-dark: #a8761b;
+  --color-cream: #f7f4ee;
+  --color-line: #e7e2d8;
+  --color-muted: #6b6878;
+  --color-leaf-orange: #ef6a30;
+  --color-leaf-green: #9cc243;
+  --color-leaf-teal: #5db8aa;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-ping-slow: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-scroll-dot: scroll-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
+@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+html { scroll-behavior: smooth; }
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-gold-light); color: var(--color-ink); }
+
+.kenburns { animation: kenburns 7s ease-out both; }
+
+/* Woodlem tri-colour gradient rule (sits on top of the footer, like BSHA) */
+.tri-line { background: linear-gradient(90deg, #ef6a30, #e0a63a 33%, #9cc243 55%, #5db8aa 80%, #6c4bd8); }
+
+/* Scroll reveal (content only hides once JS has run) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-marquee, .kenburns { animation: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+/* Component classes live in the components layer so Tailwind utilities (e.g. `hidden`, `sm:inline-flex`) can override them */
+@layer components {
+  /* BSHA-style buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    border-radius: 4px; padding: 0.95rem 1.6rem;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    transition: all 0.25s ease;
+  }
+  .btn-gold { background: var(--color-gold); color: var(--color-ink); }
+  .btn-gold:hover { background: var(--color-gold-light); }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink:hover { background: var(--color-ink-2); }
+  .btn-outline { border: 1px solid var(--color-line); color: var(--color-ink); background: #fff; }
+  .btn-outline:hover { border-color: var(--color-ink); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-gold-dark); }
+}
