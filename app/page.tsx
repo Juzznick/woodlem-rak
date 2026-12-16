@@ -8,6 +8,7 @@ import Photo from '../components/Photo';
 import SectionHeading from '../components/SectionHeading';
 import EnquiryForm from '../components/EnquiryForm';
 import FeesSection from '../components/FeesSection';
+import FaqSection from '../components/FaqSection';
 import { site } from '../lib/site';
 import { img } from '../lib/images';
 import { ArrowRight, Mail, Phone, Pin, WhatsApp } from '../components/Icons';
@@ -43,7 +44,7 @@ export default function Home() {
       <section id="welcome" className="scroll-mt-20 bg-white py-24 md:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-2">
           <Reveal>
-            <p className="eyebrow">A new school in {site.location}</p>
+            <p className="eyebrow">A new {site.curriculum} school in {site.location}</p>
             <h2 className="mt-5 text-[clamp(2.2rem,4.5vw,3.4rem)] font-medium leading-[1.08] tracking-[-0.025em]">
               Where intelligence meets imagination — shaping the leaders of tomorrow
             </h2>
@@ -118,7 +119,7 @@ export default function Home() {
       <section id="enquire" className="scroll-mt-20 bg-cream py-24 md:py-32">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <SectionHeading eyebrow={`Admissions open · ${site.academicYear.replace('–', ' – ')}`} title="Admissions enquiry">
+            <SectionHeading eyebrow={`Admissions open · ${site.academicYear.replace('–', ' – ')}`} title={`Apply for admission ${site.academicYear}`}>
               Join {site.name}, {site.location} in its founding year. Share a few details and our admissions team will get back to you.
             </SectionHeading>
             <Image
@@ -134,6 +135,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <FaqSection />
 
       {/* Contact */}
       <section id="contact" className="scroll-mt-20 bg-white py-24 md:py-32">

@@ -10,7 +10,7 @@ export default function FeesSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
-            <SectionHeading eyebrow={`Academic year ${feeYear.replace('–', ' – ')}`} title="Fee structure">
+            <SectionHeading eyebrow={`Academic year ${feeYear.replace('–', ' – ')}`} title={`School fees ${feeYear}`}>
               Annual tuition fees for KG 1 to Grade 8, with the option to pay in monthly instalments.
             </SectionHeading>
           </Reveal>

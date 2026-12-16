@@ -12,7 +12,7 @@ export const site = {
   intro:
     'Introducing a new generation of learning driven by innovation, excellence, and opportunity.',
   academicYear: '2027–2028',
-  curriculum: 'CBSE', // TODO: confirm the curriculum for the RAK campus (all Woodlem Park schools are CBSE)
+  curriculum: 'CBSE',
   url: 'https://woodlemrak.ae',
 
   phone: '+971 50 576 5611',
@@ -49,6 +49,9 @@ export const site = {
     'Hampton Heights International School',
   ],
 };
+
+/** Paste the Google Search Console HTML-tag token here if you verify with the meta-tag method (DNS verification needs no code). */
+export const googleSiteVerification = '';
 
 export type NavItem = { label: string; href: string; desc?: string; children?: NavItem[] };
 
