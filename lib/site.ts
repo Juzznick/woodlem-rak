@@ -53,12 +53,15 @@ export const site = {
 /** Paste the Google Search Console HTML-tag token here if you verify with the meta-tag method (DNS verification needs no code). */
 export const googleSiteVerification = '';
 
+/** Meta Pixel ID (Events Manager) — set it to track ad visits and enquiries as Leads. Empty = pixel off. */
+export const metaPixelId = '';
+
 export type NavItem = { label: string; href: string; desc?: string; children?: NavItem[] };
 
 // Single-page site for the pre-launch phase — menu items jump to sections on the home page.
 export const nav: NavItem[] = [
   { label: 'About', href: '/#welcome' },
   { label: 'Fees', href: '/#fees' },
-  { label: 'Admissions', href: '/#enquire' },
+  { label: 'Admissions', href: '/admissions' },
   { label: 'Contact', href: '/#contact' },
 ];

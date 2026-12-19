@@ -46,7 +46,7 @@ export default function Footer() {
             <li><a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white"><Mail className="h-4 w-4 text-gold" /> {site.email}</a></li>
             <li className="flex items-center gap-3"><Pin className="h-4 w-4 text-gold" /> {site.address}</li>
           </ul>
-          <Link href="/#enquire" className="btn btn-gold mt-8">Apply now <ArrowRight className="h-4 w-4" /></Link>
+          <Link href="/admissions#enquire" className="btn btn-gold mt-8">Apply now <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
 

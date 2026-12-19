@@ -17,6 +17,7 @@ export const tuition = [
 export const otherFees = [
   { label: 'Application fee', value: 'AED 500', note: 'One time, non-refundable' },
   { label: 'Initial payment', value: 'AED 850', note: 'Adjustable in annual tuition fee' },
+  { label: 'Sibling discount', value: 'Up to 20%', note: '' },
   { label: 'Transport fee', value: 'As per location', note: '' },
   { label: 'Uniforms & books', value: 'School store', note: 'Can be purchased from the school store' },
 ];

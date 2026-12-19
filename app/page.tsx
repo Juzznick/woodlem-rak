@@ -9,6 +9,7 @@ import SectionHeading from '../components/SectionHeading';
 import EnquiryForm from '../components/EnquiryForm';
 import FeesSection from '../components/FeesSection';
 import FaqSection from '../components/FaqSection';
+import PosterPopup from '../components/PosterPopup';
 import { site } from '../lib/site';
 import { img } from '../lib/images';
 import { ArrowRight, Mail, Phone, Pin, WhatsApp } from '../components/Icons';
@@ -36,6 +37,7 @@ const contacts = [
 export default function Home() {
   return (
     <main>
+      <PosterPopup />
       <HeroSlider />
 
       <Marquee items={[`Admissions ${site.academicYear}`, 'KG 1 – Grade 8', `${site.curriculum} Curriculum`, `${site.group.venture} Woodlem Venture`, 'AI & Robotics', 'STEM & Innovation', `${site.location}, UAE`, site.tagline]} />

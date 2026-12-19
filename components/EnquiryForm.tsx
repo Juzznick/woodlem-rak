@@ -42,6 +42,7 @@ export default function EnquiryForm() {
       });
       form.reset();
       setStatus('sent');
+      (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.('track', 'Lead');
     } catch (err) {
       console.error('Enquiry submission failed:', err);
       setError(err instanceof Error ? err.message : '');

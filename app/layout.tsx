@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SchemaMarkup from '../components/SchemaMarkup';
+import MetaPixel from '../components/MetaPixel';
 import { googleSiteVerification, site } from '../lib/site';
 
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap' });
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <div id="main">{children}</div>
         <Footer />
+        <MetaPixel />
       </body>
     </html>
   );

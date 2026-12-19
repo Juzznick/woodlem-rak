@@ -40,7 +40,7 @@ export default function HeroSlider() {
         <p className="mt-2 text-[15px] text-white/65">
           {site.group.name}’s {site.group.venture} education venture · Opening {site.academicYear}
         </p>
-        <Link href="/#enquire" className="btn btn-gold mt-9">
+        <Link href="/admissions#enquire" className="btn btn-gold mt-9">
           <ArrowRight className="h-4 w-4" /> Apply now
         </Link>
       </div>

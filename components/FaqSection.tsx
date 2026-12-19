@@ -32,6 +32,10 @@ export const faqs = [
     a: `${documents.join('; ')}.`,
   },
   {
+    q: 'Is there a sibling discount?',
+    a: 'Yes — families with more than one child at the school get a sibling discount of up to 20%.',
+  },
+  {
     q: 'Is school transport available?',
     a: 'Yes. The transport fee depends on your location — our admissions team will confirm the fee for your area.',
   },

@@ -75,7 +75,7 @@ export default function Header() {
             <a href={site.phoneHref} className={`hidden items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.16em] xl:flex ${solid ? 'text-ink/75' : 'text-white/85'}`}>
               <Phone className="h-3.5 w-3.5" /> Call us
             </a>
-            <Link href="/#enquire" className={`btn hidden !px-5 !py-3 sm:inline-flex ${solid ? 'btn-gold' : 'btn-ghost'}`}>
+            <Link href="/admissions#enquire" className={`btn hidden !px-5 !py-3 sm:inline-flex ${solid ? 'btn-gold' : 'btn-ghost'}`}>
               Apply now
             </Link>
             <button
@@ -120,7 +120,7 @@ export default function Header() {
           );
         })}
         <div className="mt-10 grid gap-3">
-          <Link href="/#enquire" onClick={close} className="btn btn-gold">Apply now <ArrowRight className="h-4 w-4" /></Link>
+          <Link href="/admissions#enquire" onClick={close} className="btn btn-gold">Apply now <ArrowRight className="h-4 w-4" /></Link>
           <a href={site.phoneHref} className="btn btn-ghost"><Phone className="h-4 w-4" /> {site.phone}</a>
         </div>
       </div>
