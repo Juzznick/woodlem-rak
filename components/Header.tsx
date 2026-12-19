@@ -32,7 +32,8 @@ export default function Header() {
   }, [open]);
 
   const close = () => { setOpen(false); setExpanded(null); };
-  const solid = scrolled && !open;
+  // Inner pages (e.g. /admissions) have a light top, so the header starts solid there.
+  const solid = (scrolled || pathname !== '/') && !open;
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href.split('#')[0]) && href.split('#')[0] !== '/');
 
   return (

@@ -46,11 +46,10 @@ const steps = [
 export default function AdmissionsPage() {
   return (
     <main>
-      {/* Hero + form */}
-      <section className="relative overflow-hidden bg-ink text-white">
-        <Photo src={img.heroSlides[1]} alt="" priority className="object-[70%_40%] opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/85 to-ink lg:bg-gradient-to-r lg:from-ink lg:via-ink/85 lg:to-ink/40" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-14 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-24 lg:pt-40">
+      {/* Hero + form (light) */}
+      <section className="relative overflow-hidden bg-cream text-ink">
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-gold/15 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-14 pt-24 sm:px-8 sm:pt-28 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-14 lg:pb-24 lg:pt-36">
           <div>
             <Image
               src={poster}
@@ -58,34 +57,34 @@ export default function AdmissionsPage() {
               sizes="(min-width: 1024px) 320px, 90vw"
               priority
               placeholder="blur"
-              className="mb-7 h-auto w-full max-w-[22rem] rounded-2xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.6)] lg:max-w-[20rem]"
+              className="mb-7 h-auto w-full max-w-[22rem] rounded-2xl shadow-[0_30px_60px_-30px_rgba(22,20,60,0.45)] lg:max-w-[20rem]"
             />
             <h1 className="text-[clamp(2.4rem,9vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.03em]">
-              Admissions open <span className="text-gold">{site.academicYear}</span>
+              Admissions open <span className="text-gold-dark">{site.academicYear}</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[16.5px] leading-relaxed text-white/75 sm:text-lg">
-              {site.fullName} — a new {site.curriculum} school by {site.group.name}. Now enrolling <strong className="font-semibold text-white">KG 1 to Grade 8</strong>.
+            <p className="mt-4 max-w-xl text-[16.5px] leading-relaxed text-muted sm:text-lg">
+              {site.fullName} — a new {site.curriculum} school by {site.group.name}. Now enrolling <strong className="font-semibold text-ink">KG 1 to Grade 8</strong>.
             </p>
-            <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
+            <div className="mt-7 hidden flex-wrap gap-3 lg:flex">
+              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn border border-ink/20 text-ink hover:bg-white"><WhatsApp className="h-4 w-4 text-[#25D366]" /> WhatsApp us</a>
+              <a href={site.phoneHref} className="btn border border-ink/20 text-ink hover:bg-white"><Phone className="h-4 w-4" /> {site.phone}</a>
+            </div>
+          </div>
+
+          <div id="enquire" className="scroll-mt-24">
+            <div className="mb-4 lg:hidden">
+              <h2 className="text-2xl font-medium">Book your child’s seat</h2>
+              <p className="mt-1 text-[14.5px] text-muted">Our admissions team will call you back shortly.</p>
+            </div>
+            <EnquiryForm />
+            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
               {perks.map((p) => (
-                <li key={p} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-[15px] font-medium">
+                <li key={p} className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-[15px] font-medium">
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold text-ink"><Check className="h-3.5 w-3.5" /></span>
                   {p}
                 </li>
               ))}
             </ul>
-            <div className="mt-7 hidden flex-wrap gap-3 lg:flex">
-              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><WhatsApp className="h-4 w-4 text-[#25D366]" /> WhatsApp us</a>
-              <a href={site.phoneHref} className="btn btn-ghost"><Phone className="h-4 w-4" /> {site.phone}</a>
-            </div>
-          </div>
-
-          <div id="enquire" className="scroll-mt-24 text-ink">
-            <div className="mb-4 lg:hidden">
-              <h2 className="text-2xl font-medium text-white">Book your child’s seat</h2>
-              <p className="mt-1 text-[14.5px] text-white/65">Our admissions team will call you back shortly.</p>
-            </div>
-            <EnquiryForm />
           </div>
         </div>
       </section>
