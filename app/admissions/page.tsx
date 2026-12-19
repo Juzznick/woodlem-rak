@@ -52,10 +52,15 @@ export default function AdmissionsPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/85 to-ink lg:bg-gradient-to-r lg:from-ink lg:via-ink/85 lg:to-ink/40" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-14 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:pb-24 lg:pt-40">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" /> Admissions open · {site.academicYear.replace('–', ' – ')}
-            </p>
-            <h1 className="mt-5 text-[clamp(2.4rem,9vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.03em]">
+            <Image
+              src={poster}
+              alt={`${site.fullName} — admissions open ${site.academicYear}, CBSE curriculum, sibling discount up to 20%`}
+              sizes="(min-width: 1024px) 320px, 90vw"
+              priority
+              placeholder="blur"
+              className="mb-7 h-auto w-full max-w-[22rem] rounded-2xl shadow-[0_30px_60px_-25px_rgba(0,0,0,0.6)] lg:max-w-[20rem]"
+            />
+            <h1 className="text-[clamp(2.4rem,9vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.03em]">
               Admissions open <span className="text-gold">{site.academicYear}</span>
             </h1>
             <p className="mt-4 max-w-xl text-[16.5px] leading-relaxed text-white/75 sm:text-lg">
@@ -109,9 +114,9 @@ export default function AdmissionsPage() {
 
       <FeesSection />
 
-      {/* How to apply + poster */}
+      {/* How to apply */}
       <section className="bg-cream py-20 md:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <Reveal>
             <SectionHeading eyebrow="How to apply" title="Three simple steps" />
             <ol className="mt-8 space-y-3">
@@ -127,15 +132,6 @@ export default function AdmissionsPage() {
               ))}
             </ol>
             <a href="#enquire" className="btn btn-ink mt-8 w-full sm:w-auto">Start your enquiry <ArrowRight className="h-4 w-4" /></a>
-          </Reveal>
-          <Reveal delay={100} className="mx-auto w-full max-w-sm">
-            <Image
-              src={poster}
-              alt={`${site.fullName} — admissions open ${site.academicYear}`}
-              sizes="(min-width: 1024px) 384px, 90vw"
-              placeholder="blur"
-              className="h-auto w-full rounded-2xl shadow-[0_30px_60px_-30px_rgba(22,20,60,0.5)]"
-            />
           </Reveal>
         </div>
       </section>
